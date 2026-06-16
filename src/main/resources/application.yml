@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: langchain
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen3-coder:480b-cloud
