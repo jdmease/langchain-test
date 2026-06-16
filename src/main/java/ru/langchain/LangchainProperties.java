@@ -4,7 +4,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "langchain4j")
 public record LangchainProperties(
-        Ollama ollama
+        Ollama ollama,
+        MCP mcp
 ) {
     public record Ollama(
             ChatModel chatModel
@@ -15,5 +16,12 @@ public record LangchainProperties(
         ) {
 
         }
+    }
+
+    public record MCP(
+            String url,
+            String apiKey
+    ) {
+
     }
 }

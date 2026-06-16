@@ -7,7 +7,8 @@ plugins {
 group = "ru"
 version = "0.0.1-SNAPSHOT"
 description = "langchain"
-val langchainVer = "1.16.2"
+val langchainBetaVer = "1.16.2-beta26"
+val langchainVer = langchainBetaVer.substringBefore("-")
 
 java {
     toolchain {
@@ -22,6 +23,7 @@ repositories {
 dependencies {
     implementation("dev.langchain4j:langchain4j:$langchainVer")
     implementation("dev.langchain4j:langchain4j-ollama:$langchainVer")
+    implementation("dev.langchain4j:langchain4j-mcp:$langchainBetaVer")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
