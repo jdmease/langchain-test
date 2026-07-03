@@ -1,0 +1,8 @@
+langchain4j:
+  mcp:
+    url: http://localhost:9999/mcp
+    api-key: test-key
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: test-model

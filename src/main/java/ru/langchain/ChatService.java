@@ -31,10 +31,13 @@ public class ChatService {
     }
 
     public String doCall(String userRequest) {
-        return executeCall(userRequest);
+        ChatResponse response = chatModel.chat(ChatRequest.builder()
+                .messages(List.of(UserMessage.from(userRequest)))
+                .build());
+        return response.aiMessage().text();
     }
 
-    private String executeCall(String userRequest) {
+    public String doWeatherCall(String userRequest) {
         List<ChatMessage> messages = new ArrayList<>();
         messages.add(UserMessage.from(userRequest));
 

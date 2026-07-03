@@ -18,4 +18,11 @@ public class ChatController {
     ) {
         return ResponseEntity.ok(chatService.doCall(chatDto.userRequest()));
     }
+
+    @PostMapping("/weather")
+    ResponseEntity<String> weatherChat(
+            @RequestBody ChatDto chatDto
+    ) {
+        return ResponseEntity.ok(chatService.doWeatherCall(chatDto.userRequest()));
+    }
 }
